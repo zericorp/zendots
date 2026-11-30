@@ -1,0 +1,404 @@
+# ============================================================
+# GIT CONFIGURATION
+# Hammad — Professional Development Setup
+# ============================================================
+
+
+# ------------------------------------------------------------
+# IDENTITY
+# ------------------------------------------------------------
+
+[user]
+    name = hammad saeed
+    email = zeri.hammad@gmail.com
+    signingkey = ~/.ssh/github.pub
+
+
+# ------------------------------------------------------------
+# CORE
+# ------------------------------------------------------------
+
+[core]
+    editor = helix
+    pager = less -FRXK
+
+    autocrlf = input
+    whitespace = trailing-space,space-before-tab
+
+    compression = 6
+    filemode = true
+    trustctime = true
+
+    fsync = committed
+
+    untrackedCache = true
+    preloadIndex = true
+
+
+# ------------------------------------------------------------
+# INITIALIZATION
+# ------------------------------------------------------------
+
+[init]
+    defaultBranch = main
+
+
+# ------------------------------------------------------------
+# COMMIT
+# ------------------------------------------------------------
+
+[commit]
+    gpgsign = true
+    verbose = true
+    cleanup = strip
+    status = true
+
+
+# ------------------------------------------------------------
+# TAGS
+# ------------------------------------------------------------
+
+[tag]
+    gpgsign = true
+    sort = version:refname
+
+
+# ------------------------------------------------------------
+# SSH SIGNATURES
+# ------------------------------------------------------------
+
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    allowedSignersFile = ~/.ssh/allowed_signers
+
+
+# ------------------------------------------------------------
+# DIFF ENGINE
+# ------------------------------------------------------------
+
+[diff]
+    algorithm = histogram
+
+    colorMoved = zebra
+    colorMovedWS = allow-indentation-change
+
+    mnemonicPrefix = true
+    renames = true
+
+    external = difft
+    tool = difftastic
+
+    context = 5
+    interHunkContext = 10
+
+    submodule = log
+
+
+# ------------------------------------------------------------
+# DIFFTOOL — DIFFTASTIC
+# ------------------------------------------------------------
+
+[difftool]
+    prompt = false
+
+[difftool "difftastic"]
+    cmd = difft "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
+
+[pager]
+    difftool = true
+
+
+# ------------------------------------------------------------
+# MERGE
+# ------------------------------------------------------------
+
+[merge]
+    conflictStyle = zdiff3
+    ff = only
+    renames = true
+    directoryRenames = true
+
+
+[mergetool]
+    prompt = true
+    keepBackup = false
+
+
+# ------------------------------------------------------------
+# PULL
+# ------------------------------------------------------------
+
+[pull]
+    rebase = true
+
+
+# ------------------------------------------------------------
+# FETCH
+# ------------------------------------------------------------
+
+[fetch]
+    prune = true
+    pruneTags = false
+
+    writeCommitGraph = true
+    fsckObjects = true
+
+
+# ------------------------------------------------------------
+# PUSH
+# ------------------------------------------------------------
+
+[push]
+    default = simple
+    autoSetupRemote = true
+
+    followTags = true
+    useForceIfIncludes = true
+
+
+# ------------------------------------------------------------
+# BRANCHES
+# ------------------------------------------------------------
+
+[branch]
+    sort = -committerdate
+    autoSetupRebase = always
+
+
+# ------------------------------------------------------------
+# REBASE
+# ------------------------------------------------------------
+
+[rebase]
+    autoStash = true
+    autoSquash = true
+
+    updateRefs = true
+    missingCommitsCheck = error
+
+
+# ------------------------------------------------------------
+# REUSE RECORDED RESOLUTION
+# ------------------------------------------------------------
+
+[rerere]
+    enabled = true
+    autoupdate = true
+
+
+# ------------------------------------------------------------
+# STATUS
+# ------------------------------------------------------------
+
+[status]
+    showUntrackedFiles = all
+
+    branch = true
+    showStash = true
+    relativePaths = true
+    submoduleSummary = true
+
+
+# ------------------------------------------------------------
+# COLORS
+# ------------------------------------------------------------
+
+[color]
+    ui = auto
+    diff = auto
+    status = auto
+    branch = auto
+    interactive = auto
+
+
+# ------------------------------------------------------------
+# LOG
+# ------------------------------------------------------------
+
+[log]
+    date = iso-strict
+    decorate = full
+    abbrevCommit = true
+    showSignature = true
+
+
+# ------------------------------------------------------------
+# ADVICE
+# ------------------------------------------------------------
+
+[advice]
+    statusHints = false
+
+    pushNonFastForward = true
+    detachedHead = true
+    divergentBranches = true
+
+
+# ------------------------------------------------------------
+# HELP
+# ------------------------------------------------------------
+
+[help]
+    autocorrect = prompt
+
+
+# ------------------------------------------------------------
+# NETWORK PROTOCOL
+# ------------------------------------------------------------
+
+[protocol]
+    version = 2
+
+
+# ------------------------------------------------------------
+# OBJECT VALIDATION
+# ------------------------------------------------------------
+
+[transfer]
+    fsckObjects = true
+
+
+# ------------------------------------------------------------
+# GARBAGE COLLECTION
+# ------------------------------------------------------------
+
+[gc]
+    auto = 256
+    writeCommitGraph = true
+
+
+# ------------------------------------------------------------
+# MAINTENANCE
+# ------------------------------------------------------------
+
+[maintenance]
+    auto = true
+
+
+# ------------------------------------------------------------
+# PACK PERFORMANCE
+# ------------------------------------------------------------
+
+[pack]
+    threads = 0
+
+    useBitmaps = true
+    writeBitmapHashCache = true
+
+
+# ------------------------------------------------------------
+# INDEX
+# ------------------------------------------------------------
+
+[index]
+    version = 4
+
+
+# ------------------------------------------------------------
+# CREDENTIALS
+# ------------------------------------------------------------
+
+[credential]
+    helper = cache --timeout=3600
+
+
+# ============================================================
+# GIT ALIASES
+# ============================================================
+
+[alias]
+
+    # --------------------------------
+    # STATUS
+    # --------------------------------
+
+    st = status
+    ss = status --short --branch
+
+    # --------------------------------
+    # ADD
+    # --------------------------------
+
+    a = add
+    aa = add --all
+
+    # --------------------------------
+    # COMMITS
+    # --------------------------------
+
+    c = commit
+    cm = commit -m
+    amend = commit --amend
+    amendn = commit --amend --no-edit
+    fixup = commit --fixup
+
+    # --------------------------------
+    # BRANCHES
+    # --------------------------------
+
+    br = branch -vv --sort=-committerdate
+    sw = switch
+    sc = switch -c
+    back = switch -
+
+    # --------------------------------
+    # FILE MANAGEMENT
+    # --------------------------------
+
+    unstage = restore --staged --
+    staged = diff --cached
+    unstaged = diff
+
+    # --------------------------------
+    # HISTORY
+    # --------------------------------
+
+    lg = log --graph --decorate --oneline --all
+    graph = log --graph --decorate --oneline --all
+    last = log -1 --stat
+
+    # --------------------------------
+    # INFORMATION
+    # --------------------------------
+
+    root = rev-parse --show-toplevel
+    who = shortlog -sn --all
+    remotes = remote -v
+    conflicts = diff --name-only --diff-filter=U
+
+    # --------------------------------
+    # FETCH / PULL
+    # --------------------------------
+
+    fetchall = fetch --all --prune
+    pullr = pull --rebase
+
+    # --------------------------------
+    # STASH
+    # --------------------------------
+
+    stashall = stash push --include-untracked
+    stashes = stash list
+    pop = stash pop
+
+    # --------------------------------
+    # TAGS
+    # --------------------------------
+
+    tags = tag --sort=-version:refname
+
+    # --------------------------------
+    # DIFFTASTIC
+    # --------------------------------
+
+    dft = -c diff.external=difft diff
+    dlog = -c diff.external=difft log --ext-diff
+    dshow = -c diff.external=difft show --ext-diff
+    dl = -c diff.external=difft log -p --ext-diff
+
+
+# ============================================================
+# END CONFIGURATION
+# ============================================================

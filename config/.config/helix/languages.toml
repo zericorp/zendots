@@ -1,0 +1,130 @@
+
+# ------------------------------------------------------------
+# JAVASCRIPT / TYPESCRIPT LSP
+# ------------------------------------------------------------
+
+[language-server.typescript-language-server]
+command = "typescript-language-server"
+args = ["--stdio"]
+
+[language-server.typescript-language-server.config]
+hostInfo = "helix"
+
+[language-server.typescript-language-server.config.typescript.inlayHints]
+includeInlayEnumMemberValueHints = true
+includeInlayFunctionLikeReturnTypeHints = true
+includeInlayFunctionParameterTypeHints = true
+includeInlayParameterNameHints = "all"
+includeInlayParameterNameHintsWhenArgumentMatchesName = true
+includeInlayPropertyDeclarationTypeHints = true
+includeInlayVariableTypeHints = true
+
+[language-server.typescript-language-server.config.javascript.inlayHints]
+includeInlayEnumMemberValueHints = true
+includeInlayFunctionLikeReturnTypeHints = true
+includeInlayFunctionParameterTypeHints = true
+includeInlayParameterNameHints = "all"
+includeInlayParameterNameHintsWhenArgumentMatchesName = true
+includeInlayPropertyDeclarationTypeHints = true
+includeInlayVariableTypeHints = true
+
+
+# ------------------------------------------------------------
+# NUSHELL LSP
+# ------------------------------------------------------------
+
+[language-server.nu-lsp]
+command = "nu"
+args = ["--lsp"]
+
+
+# ------------------------------------------------------------
+# HTML LSP
+# ------------------------------------------------------------
+
+[language-server.vscode-html-language-server]
+command = "vscode-html-language-server"
+args = ["--stdio"]
+
+[language-server.vscode-html-language-server.config]
+provideFormatter = true
+
+
+# ------------------------------------------------------------
+# CSS LSP
+# ------------------------------------------------------------
+
+[language-server.vscode-css-language-server]
+command = "vscode-css-language-server"
+args = ["--stdio"]
+
+[language-server.vscode-css-language-server.config]
+provideFormatter = true
+
+[language-server.vscode-css-language-server.config.css.validate]
+enable = true
+
+
+# ============================================================
+# JAVASCRIPT
+# ============================================================
+
+[[language]]
+name = "javascript"
+language-servers = ["typescript-language-server"]
+indent = { tab-width = 2, unit = "  " }
+auto-format = true
+formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+
+
+# ============================================================
+# TYPESCRIPT
+# ============================================================
+
+[[language]]
+name = "typescript"
+language-servers = ["typescript-language-server"]
+indent = { tab-width = 2, unit = "  " }
+auto-format = true
+formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+
+
+# ============================================================
+# NUSHELL
+# ============================================================
+
+[[language]]
+name = "nu"
+language-servers = ["nu-lsp"]
+indent = { tab-width = 2, unit = "  " }
+auto-format = true
+formatter = { command = "nufmt", args = ["--stdin"] }
+
+
+# ============================================================
+# HTML
+# ============================================================
+
+[[language]]
+name = "html"
+language-servers = ["vscode-html-language-server"]
+indent = { tab-width = 2, unit = "  " }
+auto-format = true
+formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+
+
+# ============================================================
+# CSS
+# ============================================================
+
+[[language]]
+name = "css"
+language-servers = ["vscode-css-language-server"]
+indent = { tab-width = 2, unit = "  " }
+auto-format = true
+formatter = { command = "prettier", args = ["--stdin-filepath", "%{buffer_name}"] }
+
+
+# ============================================================
+# END
+# ============================================================

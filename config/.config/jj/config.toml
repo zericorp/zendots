@@ -1,0 +1,165 @@
+# ============================================================
+# JUJUTSU 0.46 — NATIVE CONFIGURATION
+# Hammad — JJ-only workflow
+# Native storage backend; no Git backend
+# ============================================================
+
+
+# ------------------------------------------------------------
+# IDENTITY
+# ------------------------------------------------------------
+
+[user]
+name = "hammad saeed"
+email = "zeri.hammad@gmail.com"
+
+
+# ------------------------------------------------------------
+# UI
+# ------------------------------------------------------------
+
+[ui]
+# Required to allow initializing native-backend repositories.
+allow-init-native = true
+
+# Editor and pager
+editor = "hx"
+pager = "less -FRXK"
+
+# Native JJ diff
+color = "auto"
+diff-formatter = ":color-words"
+diff-editor = ":builtin"
+
+# Native conflict representation
+conflict-marker-style = "diff"
+
+# Display commit signatures
+show-cryptographic-signatures = true
+
+# Newest bookmarks and tags first
+bookmark-list-sort-keys = ["committer-date-"]
+tag-list-sort-keys = ["committer-date-"]
+default-command = "log"
+
+
+# ------------------------------------------------------------
+# DIFF
+# ------------------------------------------------------------
+
+[diff.color-words]
+# Number of context lines around changes
+context = 5
+
+
+# ------------------------------------------------------------
+# WORKING COPY
+# ------------------------------------------------------------
+
+[working-copy]
+# Equivalent intention to Git autocrlf = input
+eol-conversion = "input"
+
+# Track executable-bit changes
+exec-bit-change = "respect"
+
+
+# ------------------------------------------------------------
+# SSH SIGNING
+# ------------------------------------------------------------
+
+[signing]
+behavior = "own"
+backend = "ssh"
+key = "~/.ssh/github.pub"
+
+[signing.backends.ssh]
+allowed-signers = "~/.ssh/allowed_signers"
+
+
+# ------------------------------------------------------------
+# LOG
+# ------------------------------------------------------------
+
+[templates]
+log = "builtin_log_compact_full_description"
+
+[template-aliases]
+'format_timestamp(timestamp)' = 'timestamp'
+
+
+# ------------------------------------------------------------
+# NATIVE JJ ALIASES
+# ------------------------------------------------------------
+
+[aliases]
+
+# --------------------------------
+# STATUS
+# --------------------------------
+
+st = ["status"]
+
+
+# --------------------------------
+# CHANGE CREATION / DESCRIPTION
+# --------------------------------
+
+c = ["commit"]
+cm = ["commit", "-m"]
+amend = ["describe"]
+
+
+# --------------------------------
+# BOOKMARKS
+# --------------------------------
+
+br = ["bookmark", "list"]
+sc = ["bookmark", "create"]
+
+# Create a new change on top of a bookmark
+sw = ["new"]
+
+# Move the working copy to the previous revision
+back = ["prev", "--edit"]
+
+
+# --------------------------------
+# DIFF
+# --------------------------------
+
+d = ["diff"]
+dft = ["diff", "--color-words"]
+dshow = ["show"]
+
+
+# --------------------------------
+# HISTORY
+# --------------------------------
+
+lg = ["log"]
+graph = ["log", "-r", "::"]
+last = ["show", "@-"]
+
+# Native JJ log with patches
+dlog = ["log", "--patch"]
+dl = ["log", "--patch"]
+
+
+# --------------------------------
+# INFORMATION
+# --------------------------------
+
+conflicts = ["resolve", "--list"]
+
+
+# --------------------------------
+# TAGS
+# --------------------------------
+
+tags = ["tag", "list"]
+
+
+# ============================================================
+# END JUJUTSU CONFIGURATION
+# ============================================================

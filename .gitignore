@@ -1,0 +1,10 @@
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*.credentials
+secrets/**/*.plain
+config/.config/nushell/history.txt
+config/.config/nushell/history.sqlite3-wal
+config/.config/nushell/history.sqlite3-shm

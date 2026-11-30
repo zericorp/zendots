@@ -1,0 +1,282 @@
+// NIRI — semantic, keyboard-first bindings
+// Design rules:
+//   Mod + H/J/K/L             focus in that direction
+//   Mod + Shift + H/J/K/L     move the focused window/column
+//   Mod + Ctrl + H/J/K/L      resize the focused column/window
+//   Mod + Alt + H/J/K/L       focus a monitor
+//   Mod + Alt + Shift + H/J/K/L  move a column to a monitor
+//   Mod + Ctrl + Alt + H/J/K/L   move one window to a monitor
+//   Mod + number              focus workspace
+//   Mod + Shift + number      move the focused column to workspace
+//   Mod + Ctrl + number       move the focused window to workspace
+//
+// This file is intended for current Niri releases. Validate it with:
+//   niri validate
+// Check the action names supported by your installed Niri with:
+//   niri msg action --help
+
+binds {
+    // ---------------------------------------------------------------------
+    // Help and overview
+    // ---------------------------------------------------------------------
+    Mod+Shift+Slash hotkey-overlay-title="Show keyboard shortcuts" { show-hotkey-overlay; }
+    Mod+O repeat=false hotkey-overlay-title="Overview" { toggle-overview; }
+
+    // ---------------------------------------------------------------------
+    // Applications
+    // ---------------------------------------------------------------------
+    Mod+Return hotkey-overlay-title="Terminal" { spawn "foot"; }
+    Mod+Space  hotkey-overlay-title="Application launcher" { spawn "fuzzel"; }
+    Mod+E      hotkey-overlay-title="File manager" { spawn "dolphin"; }
+    Mod+P      hotkey-overlay-title="Clipboard history" {
+        spawn-sh "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy";
+    }
+
+    // ---------------------------------------------------------------------
+    // Focus — H/J/K/L and arrows are equivalent
+    // H/L move between columns; J/K move between windows in a column.
+    // ---------------------------------------------------------------------
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+
+    // Move — Shift means move the focused thing, not just focus it.
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+L { move-column-right; }
+
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Right { move-column-right; }
+
+    // First/last column in the current workspace.
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Shift+Home { move-column-to-first; }
+    Mod+Shift+End  { move-column-to-last; }
+
+    // ---------------------------------------------------------------------
+    // Monitors — Alt adds the monitor scope
+    // ---------------------------------------------------------------------
+    Mod+Alt+H { focus-monitor-left; }
+    Mod+Alt+J { focus-monitor-down; }
+    Mod+Alt+K { focus-monitor-up; }
+    Mod+Alt+L { focus-monitor-right; }
+
+    Mod+Alt+Left  { focus-monitor-left; }
+    Mod+Alt+Down  { focus-monitor-down; }
+    Mod+Alt+Up    { focus-monitor-up; }
+    Mod+Alt+Right { focus-monitor-right; }
+
+    // Move a whole column to another monitor.
+    Mod+Shift+Alt+H { move-column-to-monitor-left; }
+    Mod+Shift+Alt+J { move-column-to-monitor-down; }
+    Mod+Shift+Alt+K { move-column-to-monitor-up; }
+    Mod+Shift+Alt+L { move-column-to-monitor-right; }
+
+    Mod+Shift+Alt+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Alt+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Alt+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Alt+Right { move-column-to-monitor-right; }
+
+    // Move only the focused window to another monitor.
+    Mod+Ctrl+Alt+H { move-window-to-monitor-left; }
+    Mod+Ctrl+Alt+J { move-window-to-monitor-down; }
+    Mod+Ctrl+Alt+K { move-window-to-monitor-up; }
+    Mod+Ctrl+Alt+L { move-window-to-monitor-right; }
+
+    Mod+Ctrl+Alt+Left  { move-window-to-monitor-left; }
+    Mod+Ctrl+Alt+Down  { move-window-to-monitor-down; }
+    Mod+Ctrl+Alt+Up    { move-window-to-monitor-up; }
+    Mod+Ctrl+Alt+Right { move-window-to-monitor-right; }
+
+    // Cycle monitors / send the selected scope to the next monitor.
+    Mod+N       { focus-monitor-next; }
+    Mod+Shift+N { move-column-to-monitor-next; }
+    Mod+Ctrl+N  { move-window-to-monitor-next; }
+    Mod+Alt+N   { move-workspace-to-monitor-next; }
+
+    // ---------------------------------------------------------------------
+    // Workspaces
+    // ---------------------------------------------------------------------
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    // Move a whole column to a numbered workspace.
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    // Move only the focused window to a numbered workspace.
+    Mod+Ctrl+1 { move-window-to-workspace 1; }
+    Mod+Ctrl+2 { move-window-to-workspace 2; }
+    Mod+Ctrl+3 { move-window-to-workspace 3; }
+    Mod+Ctrl+4 { move-window-to-workspace 4; }
+    Mod+Ctrl+5 { move-window-to-workspace 5; }
+    Mod+Ctrl+6 { move-window-to-workspace 6; }
+    Mod+Ctrl+7 { move-window-to-workspace 7; }
+    Mod+Ctrl+8 { move-window-to-workspace 8; }
+    Mod+Ctrl+9 { move-window-to-workspace 9; }
+
+    // Relative workspace navigation.
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+    Mod+BackSpace { focus-workspace-previous; }
+
+    // Reorder the workspace itself.
+    Mod+Shift+U { move-workspace-down; }
+    Mod+Shift+I { move-workspace-up; }
+
+    // Move a column or a single window to the adjacent workspace.
+    Mod+Ctrl+U { move-column-to-workspace-down; }
+    Mod+Ctrl+I { move-column-to-workspace-up; }
+    Mod+Ctrl+Shift+U { move-window-to-workspace-down; }
+    Mod+Ctrl+Shift+I { move-window-to-workspace-up; }
+
+    // ---------------------------------------------------------------------
+    // Window / column layout
+    // ---------------------------------------------------------------------
+    Mod+Q repeat=false hotkey-overlay-title="Close focused window" { close-window; }
+    Alt+F4 repeat=false { close-window; }
+
+    Mod+F       { fullscreen-window; }
+    Mod+Shift+F { toggle-windowed-fullscreen; }
+    Mod+M       { maximize-window-to-edges; }
+    Mod+Ctrl+M  { maximize-column; }
+    Mod+Ctrl+F  { expand-column-to-available-width; }
+
+    Mod+C       { center-column; }
+    Mod+Shift+C { center-visible-columns; }
+
+    Mod+V { toggle-window-floating; }
+    Mod+T { switch-focus-between-floating-and-tiling; }
+    Mod+W { toggle-column-tabbed-display; }
+
+    // Combine or separate stacked windows / columns.
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+
+    // ---------------------------------------------------------------------
+    // Resize — Ctrl + H/J/K/L; symbol keys are quick alternatives
+    // ---------------------------------------------------------------------
+    Mod+Ctrl+H { set-column-width "-10%"; }
+    Mod+Ctrl+L { set-column-width "+10%"; }
+    Mod+Ctrl+J { set-window-height "-10%"; }
+    Mod+Ctrl+K { set-window-height "+10%"; }
+
+    Mod+Minus  { set-column-width "-10%"; }
+    Mod+Equal  { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    // Cycle presets; Shift reverses column-width cycling.
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+
+    // Only has an effect when the focused window has an opacity rule.
+    Mod+Shift+O { toggle-window-rule-opacity; }
+
+    // ---------------------------------------------------------------------
+    // Mouse wheel — same spatial model as the keyboard
+    // ---------------------------------------------------------------------
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight { focus-column-right; }
+    Mod+WheelScrollLeft  { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp   { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+
+    // ---------------------------------------------------------------------
+    // Screenshots
+    // ---------------------------------------------------------------------
+    Print           { screenshot; }
+    Ctrl+Print      { screenshot-screen; }
+    Alt+Print       { screenshot-window; }
+    Mod+Print       { screenshot-screen; }
+    Mod+Shift+Print { screenshot-window; }
+
+    // ---------------------------------------------------------------------
+    // System, session, notifications
+    // ---------------------------------------------------------------------
+    Mod+X repeat=false allow-inhibiting=false hotkey-overlay-title="Lock screen" {
+        spawn "swaylock" "-f";
+    }
+    Mod+Shift+BackSpace repeat=false hotkey-overlay-title="Session menu" {
+        spawn "wlogout";
+    }
+    Mod+Shift+Q repeat=false hotkey-overlay-title="Quit Niri" { quit; }
+    Ctrl+Alt+Delete repeat=false { quit; }
+    Mod+Shift+P repeat=false hotkey-overlay-title="Power off monitors" { power-off-monitors; }
+
+    Mod+Escape allow-inhibiting=false hotkey-overlay-title="Toggle shortcut inhibition" {
+        toggle-keyboard-shortcuts-inhibit;
+    }
+
+    Mod+B hotkey-overlay-title="Toggle Waybar" { spawn-sh "pkill -SIGUSR1 waybar"; }
+    Mod+D hotkey-overlay-title="Toggle do-not-disturb" { spawn-sh "makoctl mode -t do-not-disturb"; }
+    Mod+Shift+D hotkey-overlay-title="Dismiss all notifications" { spawn-sh "makoctl dismiss -a"; }
+
+    // Dynamic screencast target actions are intentionally not bound here:
+    // availability depends on the Niri build. Add them only when listed by
+    // `niri msg action --help` on your installed version.
+
+    // ---------------------------------------------------------------------
+    // Media and hardware keys
+    // ---------------------------------------------------------------------
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    XF86AudioPlay  allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop  allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev  allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext  allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
+}
+
+// Recent-window cycling is a separate Niri context.
+recent-windows {
+    binds {
+        Mod+Tab       { next-window; }
+        Mod+Shift+Tab { previous-window; }
+        Mod+Grave       { next-window filter="app-id"; }
+        Mod+Shift+Grave { previous-window filter="app-id"; }
+    }
+}

@@ -1,0 +1,52 @@
+// ZEN — Niri window and layer rules
+// Included by ../config.kdl. Rules are evaluated in order.
+
+// Global window shape.
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+// Slightly dim windows that do not currently have keyboard focus.
+window-rule {
+    match is-focused=false
+    opacity 0.96
+}
+
+// Utility windows that should float instead of joining the tiling columns.
+// One regex combines these app IDs; separate match lines would be ANDed together.
+window-rule {
+    match app-id=r#"^(org\.pulseaudio\.pavucontrol|\.?blueman-manager|nm-connection-editor|org\.gnome\.Calculator)$"#
+    open-floating true
+}
+
+// Firefox picture-in-picture should remain a small floating window.
+window-rule {
+    match app-id=r#"^firefox$"#
+    match title=r#"^Picture-in-Picture$"#
+    open-floating true
+}
+
+// Keep password-manager contents out of screenshots and screen capture.
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    block-out-from "screen-capture"
+}
+
+// Put the wallpaper layer behind the normal workspace content.
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+// Do not include notification surfaces in screen sharing.
+layer-rule {
+    match namespace="^notifications$"
+    block-out-from "screencast"
+}
+
+// Desktop portal dialogs (for example, GTK file chooser portals) should float.
+window-rule {
+    match app-id=r#"^xdg-desktop-portal"#
+    open-floating true
+}

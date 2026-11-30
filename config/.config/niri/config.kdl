@@ -1,0 +1,297 @@
+// ZEN — modern, focused Niri configuration
+// No keybindings are defined here. Keep your binds in a separate file if needed.
+// Requires Niri 25.11+ for the include directive below.
+
+include "conf/rules.kdl"
+include "conf/keys.kdl"
+
+// -----------------------------------------------------------------------------
+// Appearance and desktop behavior
+// -----------------------------------------------------------------------------
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 24
+    hide-when-typing
+    hide-after-inactive-ms 5000
+}
+
+overview {
+    zoom 0.5
+    backdrop-color "#151413"
+
+    workspace-shadow {
+        softness 35
+        spread 8
+        offset x=0 y=8
+        color "#00000055"
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+clipboard {
+    // Keeps the normal clipboard while disabling the separate primary selection.
+    disable-primary
+}
+
+// -----------------------------------------------------------------------------
+// Startup applications and session services
+// -----------------------------------------------------------------------------
+
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+
+// swaybg modes are: stretch, fill, fit, center, or tile. "fill" is the cover-like mode.
+// Keep this path if it resolves correctly in your dotfiles checkout.
+spawn-at-startup "swaybg" "-i" "../../assets/wallpaper-1.jpeg" "-m" "fill"
+
+// Clipboard history: store text and image selections separately.
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+
+// Lock after 5 minutes, turn displays off after 10 minutes, and lock before suspend.
+spawn-at-startup "swayidle" "-w" "timeout" "300" "swaylock -f" "timeout" "600" "niri msg action power-off-monitors" "before-sleep" "swaylock -f"
+
+// -----------------------------------------------------------------------------
+// Wayland application environment
+// -----------------------------------------------------------------------------
+
+environment {
+    // Prefer native Wayland, but allow X11 fallback where the toolkit supports it.
+    GDK_BACKEND "wayland,x11"
+    QT_QPA_PLATFORM "wayland;xcb"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    MOZ_ENABLE_WAYLAND "1"
+    SDL_VIDEODRIVER "wayland"
+    _JAVA_AWT_WM_NONREPARENTING "1"
+    XDG_SESSION_TYPE "wayland"
+}
+
+// -----------------------------------------------------------------------------
+// Input devices
+// -----------------------------------------------------------------------------
+
+input {
+    mod-key "Super"
+    mod-key-nested "Alt"
+
+    keyboard {
+        xkb {
+            layout "us"
+            options "caps:escape"
+        }
+
+        repeat-delay 300
+        repeat-rate 40
+        numlock
+    }
+
+    touchpad {
+        tap
+        dwt
+        dwtp
+        natural-scroll
+        accel-speed 0.2
+        click-method "clickfinger"
+        scroll-method "two-finger"
+    }
+
+    mouse {
+        accel-speed 0.0
+        accel-profile "flat"
+    }
+
+    // Avoid changing focus when the pointer movement would scroll the tiling view.
+    focus-follows-mouse max-scroll-amount="0%"
+    warp-mouse-to-focus
+    workspace-auto-back-and-forth
+}
+
+// -----------------------------------------------------------------------------
+// Tiling layout and visual treatment
+// -----------------------------------------------------------------------------
+
+layout {
+    gaps 10
+    center-focused-column "never"
+    always-center-single-column
+
+    background-color "#151413"
+    fullscreen-backdrop-color "#151413"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    // Use the border as the focus indicator; do not draw a second focus ring.
+    focus-ring {
+        off
+    }
+
+    border {
+        on
+        width 2
+        active-color "#D8AE6C"
+        inactive-color "#312D29"
+        urgent-color "#CF8272"
+    }
+
+    tab-indicator {
+        on
+        hide-when-single-tab
+        width 4
+        gap 6
+        length total-proportion=0.5
+        position "left"
+        corner-radius 2
+        active-color "#D8AE6C"
+        inactive-color "#4A443D"
+        urgent-color "#CF8272"
+    }
+
+    insert-hint {
+        color "#D8AE6C66"
+    }
+
+    shadow {
+        on
+        softness 30
+        spread 4
+        offset x=0 y=4
+        draw-behind-window true
+        color "#00000066"
+        inactive-color "#00000040"
+    }
+
+    // Leave struts at their default. Waybar's exclusive zone should reserve its own space.
+}
+
+// -----------------------------------------------------------------------------
+// Display configuration
+// -----------------------------------------------------------------------------
+
+// Niri automatically enables connected displays at their preferred modes.
+// Get the exact connector names with: niri msg outputs
+// Add a real output block only after checking your monitor's supported mode/scale.
+// Example:
+// output "eDP-1" {
+//     scale 1.0
+//     focus-at-startup
+//     variable-refresh-rate on-demand=true
+// }
+
+// -----------------------------------------------------------------------------
+// Animations
+// -----------------------------------------------------------------------------
+
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 160
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 140
+        curve "ease-out-quad"
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=850 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.6 stiffness=500 epsilon=0.01
+    }
+
+    screenshot-ui-open {
+        duration-ms 180
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    recent-windows-close {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.001
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Drag-and-drop behavior (not keyboard bindings)
+// -----------------------------------------------------------------------------
+
+gestures {
+    dnd-edge-view-scroll {
+        trigger-width 32
+        delay-ms 100
+        max-speed 1500
+    }
+
+    dnd-edge-workspace-switch {
+        trigger-height 50
+        delay-ms 100
+        max-speed 1500
+    }
+}
+
+// Optional: enable this only if xwayland-satellite is installed and you want
+// Niri to manage Xwayland automatically.
+// xwayland-satellite {
+//     path "xwayland-satellite"
+// }
+
+// -----------------------------------------------------------------------------
+// Recent-window switcher appearance (keeps Niri's built-in default bindings)
+// -----------------------------------------------------------------------------
+
+recent-windows {
+    debounce-ms 750
+    open-delay-ms 150
+
+    highlight {
+        active-color "#D8AE6C"
+        urgent-color "#CF8272"
+        padding 18
+        corner-radius 10
+    }
+
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
+}

@@ -1,0 +1,261 @@
+# ============================================================
+# OBSIDIAN NOVA — HELIX THEME
+# Matched to $env.ZEN_THEME ("Obsidian Nova" v1.0.0).
+# Zero-halation carbon-obsidian base with multi-hue semantic
+# contrast for long coding sessions.
+# ============================================================
+
+# ------------------------------------------------------------
+# EDITOR SURFACE
+# ------------------------------------------------------------
+
+"ui.background" = { fg = "text", bg = "base" }
+"ui.text" = "text"
+"ui.text.focus" = "bright"
+"ui.text.inactive" = "muted"
+"ui.text.info" = { fg = "cyan", modifiers = ["bold"] }
+"ui.text.directory" = { fg = "accent_bright", modifiers = ["bold"] }
+
+"ui.background.separator" = { fg = "border" }
+"ui.window" = { fg = "border", bg = "base" }
+"ui.popup" = { fg = "text", bg = "surface" }
+"ui.help" = { fg = "text", bg = "surface_raised" }
+
+# ------------------------------------------------------------
+# GUTTER, LINE NUMBERS & GUIDES
+# ------------------------------------------------------------
+
+"ui.gutter" = { fg = "muted", bg = "base" }
+"ui.gutter.selected" = { fg = "cyan", bg = "panel" }
+"ui.linenr" = { fg = "subtle" }
+"ui.linenr.selected" = { fg = "cyan", modifiers = ["bold"] }
+"ui.virtual.ruler" = { bg = "panel" }
+"ui.virtual.whitespace" = { fg = "border_subtle" }
+"ui.virtual.indent-guide" = { fg = "border_subtle" }
+"ui.virtual.wrap" = { fg = "subtle" }
+"ui.virtual.inlay-hint" = { fg = "subtle", bg = "panel" }
+"ui.virtual.inlay-hint.parameter" = { fg = "subtle" }
+"ui.virtual.inlay-hint.type" = { fg = "blue" }
+"ui.virtual.jump-label" = { fg = "base", bg = "gold", modifiers = ["bold"] }
+
+# ------------------------------------------------------------
+# CURSOR, SELECTION & HIGHLIGHTS
+# ------------------------------------------------------------
+
+"ui.cursor" = { fg = "base", bg = "accent_bright" }
+"ui.cursor.normal" = { fg = "base", bg = "cyan" }
+"ui.cursor.insert" = { fg = "base", bg = "mint" }
+"ui.cursor.select" = { fg = "base", bg = "violet" }
+"ui.cursor.primary" = { fg = "base", bg = "accent_bright" }
+"ui.cursor.primary.normal" = { fg = "base", bg = "cyan" }
+"ui.cursor.primary.insert" = { fg = "base", bg = "mint" }
+"ui.cursor.primary.select" = { fg = "base", bg = "violet" }
+"ui.cursor.match" = { fg = "base", bg = "gold", modifiers = ["bold"] }
+
+"ui.selection" = { bg = "selection" }
+"ui.selection.primary" = { bg = "selection_primary" }
+"ui.highlight" = { bg = "accent_soft" }
+"ui.highlight.frameline" = { bg = "frame" }
+"ui.cursorline.primary" = { bg = "panel" }
+"ui.cursorline.secondary" = { bg = "surface" }
+"ui.cursorcolumn.primary" = { bg = "panel" }
+"ui.cursorcolumn.secondary" = { bg = "surface" }
+
+# ------------------------------------------------------------
+# STATUSLINE & BUFFERLINE
+# ------------------------------------------------------------
+
+"ui.statusline" = { fg = "text", bg = "surface" }
+"ui.statusline.inactive" = { fg = "muted", bg = "panel" }
+"ui.statusline.separator" = { fg = "border", bg = "surface" }
+"ui.statusline.normal" = { fg = "base", bg = "cyan", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "base", bg = "mint", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "base", bg = "violet", modifiers = ["bold"] }
+
+"ui.bufferline" = { fg = "muted", bg = "base" }
+"ui.bufferline.background" = { bg = "base" }
+"ui.bufferline.active" = { fg = "accent_bright", bg = "surface", modifiers = ["bold"] }
+
+# ------------------------------------------------------------
+# MENUS, PICKERS & COMPLETION
+# ------------------------------------------------------------
+
+"ui.menu" = { fg = "text", bg = "surface" }
+"ui.menu.selected" = { fg = "base", bg = "accent_bright", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "cyan", bg = "surface_raised" }
+"ui.picker.header" = { fg = "muted", bg = "surface", modifiers = ["bold"] }
+"ui.picker.header.column" = { fg = "cyan", bg = "surface" }
+"ui.picker.header.column.active" = { fg = "accent_bright", bg = "surface_raised", modifiers = ["bold"] }
+"markup.normal.completion" = { fg = "text" }
+"markup.normal.hover" = { fg = "text" }
+"markup.heading.completion" = { fg = "cyan", modifiers = ["bold"] }
+"markup.heading.hover" = { fg = "cyan", modifiers = ["bold"] }
+"markup.raw.inline.completion" = { fg = "coral" }
+"markup.raw.inline.hover" = { fg = "coral" }
+
+# ------------------------------------------------------------
+# SYNTAX — MULTI-HUE SEMANTIC SEPARATION (MATCHES THEME.NU)
+# ------------------------------------------------------------
+
+"attribute" = "gold"
+"type" = "accent_bright"
+"type.builtin" = "cyan"
+"type.parameter" = "violet"
+"type.enum" = "accent_bright"
+"type.enum.variant" = "magenta"
+"constructor" = "accent_bright"
+
+"constant" = "mint"
+"constant.builtin" = "gold"
+"constant.builtin.boolean" = "gold"
+"constant.character" = "coral"
+"constant.character.escape" = "gold"
+"constant.numeric" = "mint"
+"constant.numeric.integer" = "mint"
+"constant.numeric.float" = "mint"
+
+"string" = "coral"
+"string.regexp" = "magenta"
+"string.special" = "magenta"
+"string.special.path" = "blue"
+"string.special.url" = { fg = "cyan", modifiers = ["underlined"] }
+"string.special.symbol" = "gold"
+
+"comment" = { fg = "subtle", modifiers = ["italic"] }
+"comment.line" = { fg = "subtle", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "muted", modifiers = ["italic"] }
+"comment.block" = { fg = "subtle", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "muted", modifiers = ["italic"] }
+"comment.unused" = { fg = "subtle", modifiers = ["italic", "dim"] }
+
+"variable" = "blue"
+"variable.builtin" = "accent_bright"
+"variable.parameter" = "text"
+"variable.other.member" = "cyan"
+"variable.other.member.private" = "violet"
+"label" = "gold"
+
+"punctuation" = "muted"
+"punctuation.delimiter" = "muted"
+"punctuation.bracket" = "text"
+"punctuation.special" = "gold"
+
+"keyword" = { fg = "violet", modifiers = ["bold"] }
+"keyword.control" = { fg = "violet", modifiers = ["bold"] }
+"keyword.control.conditional" = { fg = "violet", modifiers = ["bold"] }
+"keyword.control.repeat" = { fg = "violet", modifiers = ["bold"] }
+"keyword.control.import" = { fg = "magenta", modifiers = ["bold"] }
+"keyword.control.return" = { fg = "crimson", modifiers = ["bold"] }
+"keyword.control.exception" = { fg = "crimson", modifiers = ["bold"] }
+"keyword.operator" = "crimson"
+"keyword.directive" = "gold"
+"keyword.function" = { fg = "violet", modifiers = ["bold"] }
+"keyword.storage" = { fg = "violet", modifiers = ["bold"] }
+"keyword.storage.type" = { fg = "violet", modifiers = ["bold"] }
+"keyword.storage.modifier" = "magenta"
+
+"operator" = "crimson"
+"function" = { fg = "cyan", modifiers = ["bold"] }
+"function.builtin" = { fg = "cyan", modifiers = ["bold"] }
+"function.method" = "cyan"
+"function.method.private" = "blue"
+"function.macro" = "gold"
+"function.special" = "magenta"
+"tag" = "crimson"
+"tag.builtin" = "violet"
+"namespace" = "accent_bright"
+"special" = "gold"
+
+# ------------------------------------------------------------
+# MARKUP & DOCUMENTATION
+# ------------------------------------------------------------
+
+"markup.heading" = { fg = "cyan", modifiers = ["bold"] }
+"markup.heading.marker" = { fg = "border", modifiers = ["bold"] }
+"markup.heading.1" = { fg = "cyan", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "violet", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.4" = { fg = "mint", modifiers = ["bold"] }
+"markup.heading.5" = { fg = "gold", modifiers = ["bold"] }
+"markup.heading.6" = { fg = "coral", modifiers = ["bold"] }
+"markup.list" = "cyan"
+"markup.list.unnumbered" = "cyan"
+"markup.list.numbered" = "violet"
+"markup.list.checked" = "mint"
+"markup.list.unchecked" = "muted"
+"markup.bold" = { fg = "bright", modifiers = ["bold"] }
+"markup.italic" = { fg = "text", modifiers = ["italic"] }
+"markup.strikethrough" = { fg = "subtle", modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "blue", modifiers = ["underlined"] }
+"markup.link.label" = "cyan"
+"markup.link.text" = "accent_bright"
+"markup.quote" = { fg = "muted", modifiers = ["italic"] }
+"markup.raw" = "coral"
+"markup.raw.inline" = "coral"
+"markup.raw.block" = "coral"
+
+# ------------------------------------------------------------
+# DIFFS & VERSION CONTROL
+# ------------------------------------------------------------
+
+"diff.plus" = "mint"
+"diff.plus.gutter" = "mint"
+"diff.minus" = "crimson"
+"diff.minus.gutter" = "crimson"
+"diff.delta" = "gold"
+"diff.delta.moved" = "blue"
+"diff.delta.conflict" = "magenta"
+"diff.delta.gutter" = "gold"
+
+# ------------------------------------------------------------
+# DIAGNOSTICS & DEBUGGING
+# ------------------------------------------------------------
+
+"diagnostic" = { underline = { color = "muted", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "gold", style = "curl" } }
+"diagnostic.error" = { underline = { color = "crimson", style = "curl" } }
+"diagnostic.unnecessary" = { fg = "subtle", modifiers = ["dim"] }
+"diagnostic.deprecated" = { fg = "subtle", modifiers = ["crossed_out"] }
+
+"warning" = "gold"
+"error" = "crimson"
+"info" = "cyan"
+"hint" = "mint"
+"ui.debug.breakpoint" = "crimson"
+"ui.debug.active" = { fg = "base", bg = "gold", modifiers = ["bold"] }
+
+# ------------------------------------------------------------
+# PALETTE — EXACT MATCH TO $env.ZEN_THEME.palette
+# ------------------------------------------------------------
+
+[palette]
+base = "#06080C"
+panel = "#0B0E14"
+surface = "#10151E"
+surface_raised = "#161D29"
+surface_hover = "#1E2738"
+selection = "#243B55"
+selection_primary = "#2D4969"
+border = "#33415C"
+border_subtle = "#1B2332"
+frame = "#2A1F2D"
+
+text = "#E6EDF3"
+bright = "#F5F9FC"
+muted = "#9FB0C4"
+subtle = "#6E7F96"
+
+accent = "#56D4DD"
+accent_bright = "#8CE8F0"
+accent_soft = "#132B33"
+
+cyan = "#56D4DD"
+blue = "#79B8FF"
+violet = "#B392F0"
+magenta = "#E284D9"
+mint = "#56E39F"
+coral = "#F4A261"
+gold = "#F6C15C"
+crimson = "#F47067"
